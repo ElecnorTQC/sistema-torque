@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Qualidade Elecnor · Sistema de Torque Online</title>
+<title>Qualidade Elecnor · Sistema de Torque</title>
 <script>
 /* SheetJS CE 0.18.5
                                  Apache License
@@ -335,33 +335,73 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
 /* === Controle de Emitidos === */
 #painelEmitidos,#painelConta{padding:24px;background:#fff;border:1px solid #dce5f0;border-radius:12px;box-shadow:0 8px 24px #16365b12}
 #painelEmitidos .panel-head,#painelConta .panel-head{margin-bottom:18px;padding:0}
-.emitidos-legacy-controls{display:none}
-.emitidos-tabs{display:flex;gap:4px;border-bottom:1px solid #cfdaea;margin:0 0 22px}
+.emitidos-tabs{display:flex;gap:4px;border-bottom:1px solid #cfdaea;margin:0 0 18px}
 .emitidos-tabs button{border:1px solid transparent;border-bottom:3px solid transparent;background:transparent;padding:12px 24px;color:#3b4e69;font:inherit;cursor:pointer}
 .emitidos-tabs button.active{color:#004b83;border-color:#dce5f0;border-bottom-color:#f58220;background:#fff;font-weight:700}
-.emitidos-folders-heading{font-size:18px;color:#0b315f;margin:0 0 12px}
-.emitidos-folder-cards{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
-.emitidos-folder-cards button{display:flex;align-items:center;gap:12px;min-width:180px;min-height:68px;padding:12px 16px;background:#fff;border:1px solid #d2deed;border-radius:8px;color:#0b315f;box-shadow:0 2px 5px #17395414;cursor:pointer;text-align:left;font:inherit}
-.emitidos-folder-cards button.active{border-color:#0863bc;background:#edf5ff}
-.emitidos-folder-cards svg,.emitidos-organize svg{width:27px;height:27px;flex:none;color:#0054a7}
-.emitidos-folder-cards small{display:block;margin-top:4px;color:#425977}
-.emitidos-new-folder strong{color:#0054a7}
-.emitidos-search-controls{padding:0 0 20px;gap:16px}
-.emitidos-search-controls>label:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#buscarEmitidos{border:1px solid #cbd9ea;border-radius:7px;padding:10px 14px}
-#painelEmitidos .table-scroll,#painelConta .table-scroll{overflow-x:auto}
-#painelEmitidos table,#painelConta table{width:100%;border-collapse:collapse;min-width:950px}
+.emitidos-search-controls{padding:0 0 14px;gap:12px;align-items:center}
+.emitidos-nav-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#f4f8fc;border:1px solid #dce6f2;border-bottom:0;border-radius:8px 8px 0 0}
+.emitidos-scroll-btn{padding:6px 12px;border-radius:6px;border:1px solid #c5d6e8;background:#fff;color:#0b315f;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.emitidos-scroll-btn:hover:not(:disabled){background:#e9f3ff;border-color:#8cb3dc}
+.emitidos-scroll-btn:disabled{opacity:.4;cursor:default}
+.emitidos-top-scroll{flex:1;overflow-x:auto;overflow-y:hidden;height:16px}
+.emitidos-top-scroll-inner{height:1px}
+.emitidos-table-wrap{border:1px solid #dce6f2;border-radius:0 0 8px 8px;overflow:auto;max-height:calc(100vh - 280px);min-height:360px;position:relative;background:#fff}
+#emitidosNavBar[hidden]+.emitidos-table-wrap{border-radius:8px}
+#painelEmitidos table,#painelConta table{width:100%;border-collapse:separate;border-spacing:0;min-width:920px}
+#tabelaEmitidos thead{position:sticky;top:0;z-index:8;box-shadow:0 2px 6px #16365b14}
 #painelEmitidos th,#painelConta th{background:#eef3f9;color:#314969;text-align:left;font-size:12px;font-weight:600}
-#painelEmitidos th,#painelEmitidos td,#painelConta th,#painelConta td{padding:12px 10px;border-bottom:1px solid #e5ebf3}
+#painelEmitidos th,#painelEmitidos td,#painelConta th,#painelConta td{padding:10px;border-bottom:1px solid #e5ebf3}
+#painelEmitidos thead tr:first-child th{border-top:0;border-bottom:1px solid #dce6f2}
+#painelEmitidos tr.emitidos-filter-row th{background:#f8fbff;padding:6px 8px;border-top:0;border-bottom:1px solid #cfdceb}
 #painelEmitidos tbody tr:hover,#painelConta tbody tr:hover{background:#f3f8ff}
-.emitidos-organize{position:relative;min-width:145px}
-.emitidos-organize summary{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #cbd9ea;border-radius:6px;cursor:pointer;color:#0b315f;list-style:none}
-.emitidos-organize summary::-webkit-details-marker{display:none}
-.emitidos-organize summary svg,.emitidos-organize button svg{width:18px;height:18px}
-.emitidos-organize>div{position:fixed;top:0;left:0;margin:0;z-index:50;max-height:min(340px,60vh);overflow-y:auto;min-width:170px;padding:5px;background:#fff;border:1px solid #cbd9ea;border-radius:7px;box-shadow:0 12px 24px #00000024}
-.emitidos-organize button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:5px;background:#fff;padding:8px;color:#0b315f;text-align:left;font:inherit;cursor:pointer}
-.emitidos-organize button:hover{background:#eaf3ff}
-.emitidos-hide{margin-top:5px}
+.emitidos-acoes-cell{white-space:nowrap}
+.emitidos-ms-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:86px;max-width:210px;padding:6px 8px;border:1px solid #cbd9ea;border-radius:5px;background:#fff;color:#4a6178;font-size:11px;font-weight:500;text-align:left;cursor:pointer}
+.emitidos-ms-trigger:hover{border-color:#8cb3dc;background:#f9fcff}
+.emitidos-ms-trigger.ativo{border-color:#00529b;background:#edf5ff;color:#003b71;font-weight:600}
+.emitidos-ms-trigger.aberto{border-color:#00529b;box-shadow:0 0 0 2px #00529b22}
+.emitidos-ms-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emitidos-ms-caret{flex:none;font-size:10px;opacity:.7}
+.emitidos-ms-menu{position:fixed;z-index:120;width:360px;min-width:260px;max-width:calc(100vw - 16px);height:350px;min-height:220px;max-height:calc(100vh - 20px);background:#fff;border:1px solid #bfd2e6;border-radius:8px;box-shadow:0 14px 32px #0e274229;display:flex;flex-direction:column;overflow:hidden;font-size:12px;color:#183a56}
+.emitidos-ms-head{padding:8px;background:#f5f9fd;border-bottom:1px solid #e1ebf5;display:flex;flex-direction:column;gap:6px;flex:none}
+.emitidos-ms-head input[type="search"]{width:100%;padding:7px 9px;border:1px solid #cbd9ea;border-radius:5px;background:#fff;color:#183a56;font-size:12px}
+.emitidos-ms-head input[type="search"]:focus{border-color:#00529b;outline:none;box-shadow:0 0 0 2px #00529b22}
+.emitidos-ms-actions{display:flex;justify-content:space-between;gap:8px}
+.emitidos-ms-actions button{border:0;background:none;color:#00529b;font-size:11px;font-weight:600;padding:2px 4px;border-radius:4px}
+.emitidos-ms-actions button:hover{background:#e4f0fc}
+.emitidos-ms-list{flex:1 1 auto;min-height:90px;overflow-y:auto;padding:4px}
+.emitidos-ms-opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;cursor:pointer;user-select:none}
+.emitidos-ms-opt:hover{background:#f0f6fd}
+.emitidos-ms-opt input[type="checkbox"]{margin:0;width:15px;height:15px;flex:none;accent-color:#004b83}
+.emitidos-ms-opt-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emitidos-ms-opt-count{flex:none;font-size:10px;color:#6c8296;background:#eef3f9;padding:1px 6px;border-radius:10px}
+.emitidos-ms-group{margin-bottom:2px}
+.emitidos-ms-group-head{display:flex;align-items:center;gap:6px;padding:5px 8px 5px 4px;border-radius:5px;user-select:none;font-weight:600;color:#143451}
+.emitidos-ms-group-head:hover{background:#edf5ff}
+.emitidos-ms-toggle{border:0;background:none;color:#4a6782;width:20px;height:20px;padding:0;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;flex:none;cursor:pointer}
+.emitidos-ms-toggle:hover{background:#dce9f7;color:#004b83}
+.emitidos-ms-group-head input[type="checkbox"]{margin:0;width:15px;height:15px;flex:none;accent-color:#004b83;cursor:pointer}
+.emitidos-ms-group-label{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.emitidos-ms-group-items{padding-left:24px;margin:1px 0 4px}
+.emitidos-ms-group-items .emitidos-ms-opt{padding:5px 8px}
+.emitidos-ms-empty{padding:14px 10px;text-align:center;color:#74818c;font-size:11px}
+.emitidos-ms-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 22px 7px 10px;background:#f8fbff;border-top:1px solid #e1ebf5;font-size:11px;color:#516d7e;flex:none}
+.emitidos-ms-foot-btns{display:flex;align-items:center;gap:6px}
+.emitidos-ms-foot button{padding:5px 10px;border:1px solid #cbd9ea;border-radius:5px;background:#fff;color:#0b315f;font-size:11px;font-weight:600}
+.emitidos-ms-foot button:hover{background:#edf5ff}
+.emitidos-ms-resize{position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none;display:flex;align-items:flex-end;justify-content:flex-end;padding:3px;color:#7b93ab;user-select:none}
+.emitidos-ms-resize:hover{color:#00529b}
+.emitidos-ms-resize svg{width:12px;height:12px;display:block;pointer-events:none}
+.emitidos-export-wrap{position:relative;margin-left:auto}
+.emitidos-export-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #d5e0ec;border-radius:6px;background:#f8fafd;color:#3c5672;font-size:11.5px;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.emitidos-export-btn:hover,.emitidos-export-btn.aberto{background:#edf5ff;border-color:#9cbce0;color:#004b83}
+.emitidos-export-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:115;width:236px;background:#fff;border:1px solid #c6d6e8;border-radius:8px;box-shadow:0 12px 28px #0e274224;padding:6px;font-size:12px;color:#183a56}
+.emitidos-export-title{padding:5px 8px 6px;font-size:11px;font-weight:700;color:#4a637d;letter-spacing:.2px;border-bottom:1px solid #ebf1f7;margin-bottom:4px}
+.emitidos-export-sep{height:1px;background:#ebf1f7;margin:4px 4px}
+.emitidos-export-sub{font-size:11.5px;color:#516d7e}
+.emitidos-export-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 6px 2px;margin-top:4px;border-top:1px solid #ebf1f7;font-size:11px;color:#516d7e}
+.emitidos-export-go{padding:5px 10px;border:1px solid #00529b;border-radius:5px;background:#00529b;color:#fff;font-size:11px;font-weight:600}
+.emitidos-export-go:hover:not(:disabled){background:#003b71;border-color:#003b71}
+.emitidos-export-go:disabled{opacity:.45;cursor:default}
 
 /* === Regra Mecânica Prefix + Botão Sutil === */
 .codigo-desenho-mecanica{grid-column:1/-1;max-width:740px}
@@ -510,7 +550,7 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
       <button id="verEmitidos" class="nav">▤ Controle de emitidos</button>
       <button id="verConta" class="nav">👤 Conta</button>
     </nav>
-    <small>Torque · Sistema Online</small>
+    <small>Sistema de Torque</small>
     <div id="sidebarUserFoot" class="sidebar-user-foot" title="Clique para ver sua conta">
       <span id="sidebarDot" class="status-dot offline"></span>
       <span id="sidebarUserText">Entrar na conta</span>
@@ -520,7 +560,7 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
   <main>
     <div class="heading">
       <div>
-        <div class="eyebrow">RELATÓRIO DE INSPEÇÃO · ONLINE</div>
+        <div class="eyebrow">RELATÓRIO DE INSPEÇÃO</div>
         <h1>Torque</h1>
         <p id="descricaoTorque">Informe a pasta e selecione, em cada item, a linha inspecionada.</p>
       </div>
@@ -619,36 +659,65 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
       <div class="panel-head">
         <div>
           <h2>Controle de relatórios emitidos (Nuvem Compartilhada)</h2>
-          <p>Registro oficial da equipe. Mostra quem emitiu cada relatório e permite baixar o Excel ou imprimir o PDF no seu computador.</p>
+          <p>Registro oficial da equipe. Filtre diretamente por coluna e gere o Excel ou o PDF no seu computador.</p>
         </div>
       </div>
 
-      <div class="torque-tools">
-        <label for="disciplinaEmitidos">Modalidade</label>
-        <select id="disciplinaEmitidos">
-          <option value="TUBULACAO">Tubulação</option>
-          <option value="MECANICA">Mecânica</option>
-        </select>
-        <label for="pastaFiltroEmitidos">Pasta</label>
-        <select id="pastaFiltroEmitidos">
-          <option value="__TODAS__">Todas as pastas</option>
-          <option value="__SEM_PASTA__">Sem pasta</option>
-        </select>
-        <label for="novaPastaEmitidos">Criar pasta nesta modalidade</label>
-        <input id="novaPastaEmitidos" type="text" maxlength="60" placeholder="Nome da pasta">
-        <button id="criarPastaEmitidos" class="button secondary" type="button">Criar pasta</button>
+      <div class="emitidos-tabs" id="emitidosTabs">
+        <button type="button" data-disciplina="TUBULACAO" class="active">Tubulação</button>
+        <button type="button" data-disciplina="MECANICA">Mecânica</button>
       </div>
+      <select id="disciplinaEmitidos" hidden>
+        <option value="TUBULACAO">Tubulação</option>
+        <option value="MECANICA">Mecânica</option>
+      </select>
 
-      <div class="torque-tools">
-        <label for="buscarEmitidos">Buscar código, pasta ou inspetor</label>
-        <input id="buscarEmitidos" type="search" placeholder="Nº ENEVA, pasta ou nome do inspetor">
+      <div class="torque-tools emitidos-search-controls">
         <button id="atualizarEmitidos" class="button secondary" type="button">Atualizar nuvem</button>
+        <button id="limparFiltrosEmitidos" class="button secondary" type="button">Limpar filtros</button>
         <label><input type="checkbox" id="mostrarExcluidos"> Mostrar excluídos</label>
         <span id="statusEmitidos" role="status"></span>
+        <div class="emitidos-export-wrap" id="emitidosExportWrap">
+          <button type="button" id="btnExportarLista" class="emitidos-export-btn" aria-haspopup="true" aria-expanded="false" title="Exportar lista de relatórios emitidos">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5.2 7.2M8 10l2.8-2.8M2.5 11.5v1.2A1.3 1.3 0 0 0 3.8 14h8.4a1.3 1.3 0 0 0 1.3-1.3v-1.2"/></svg>
+            <span>Exportar lista</span>
+            <span class="emitidos-ms-caret">▾</span>
+          </button>
+          <div id="emitidosExportMenu" class="emitidos-export-menu" hidden role="dialog" aria-label="Exportar lista de relatórios">
+            <div class="emitidos-export-title">Exportar lista (.xlsx)</div>
+            <label class="emitidos-ms-opt">
+              <input type="checkbox" id="expDiscTub" checked>
+              <span class="emitidos-ms-opt-text">Tubulação</span>
+              <span class="emitidos-ms-opt-count" id="expCountTub">0</span>
+            </label>
+            <label class="emitidos-ms-opt">
+              <input type="checkbox" id="expDiscMec" checked>
+              <span class="emitidos-ms-opt-text">Mecânica</span>
+              <span class="emitidos-ms-opt-count" id="expCountMec">0</span>
+            </label>
+            <div class="emitidos-export-sep"></div>
+            <label class="emitidos-ms-opt emitidos-export-sub">
+              <input type="checkbox" id="expIncluirExcluidos">
+              <span class="emitidos-ms-opt-text">Incluir excluídos</span>
+            </label>
+            <div class="emitidos-export-foot">
+              <span id="expResumoQtd">0 registros</span>
+              <button type="button" id="btnConfirmarExportLista" class="emitidos-export-go">Baixar Excel</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="table-scroll">
-        <table>
+      <div class="emitidos-nav-bar" id="emitidosNavBar">
+        <button type="button" class="emitidos-scroll-btn" id="scrollEsqEmitidos" title="Rolar tabela para a esquerda">◀ Esquerda</button>
+        <div class="emitidos-top-scroll" id="emitidosTopScroll" aria-label="Barra de rolagem horizontal superior">
+          <div class="emitidos-top-scroll-inner" id="emitidosTopScrollInner"></div>
+        </div>
+        <button type="button" class="emitidos-scroll-btn" id="scrollDirEmitidos" title="Rolar tabela para a direita">Direita ▶</button>
+      </div>
+
+      <div class="table-scroll emitidos-table-wrap" id="emitidosTableScroll">
+        <table id="tabelaEmitidos">
           <thead>
             <tr>
               <th>Nº ENEVA</th>
@@ -657,10 +726,20 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
               <th>EMITIDO POR</th>
               <th>STATUS</th>
               <th>OBSERVAÇÃO</th>
-              <th>ORGANIZAÇÃO</th>
               <th>EXCEL (.XLSX)</th>
               <th>PDF</th>
               <th>AÇÕES</th>
+            </tr>
+            <tr class="emitidos-filter-row" id="emitidosFilterRow">
+              <th><button type="button" class="emitidos-ms-trigger" data-ms-col="codigo" aria-haspopup="listbox" aria-expanded="false"><span class="emitidos-ms-label">Todos</span><span class="emitidos-ms-caret">▾</span></button></th>
+              <th><button type="button" class="emitidos-ms-trigger" data-ms-col="pasta" aria-haspopup="listbox" aria-expanded="false"><span class="emitidos-ms-label">Todos</span><span class="emitidos-ms-caret">▾</span></button></th>
+              <th><button type="button" class="emitidos-ms-trigger" data-ms-col="data" aria-haspopup="listbox" aria-expanded="false"><span class="emitidos-ms-label">Todos</span><span class="emitidos-ms-caret">▾</span></button></th>
+              <th><button type="button" class="emitidos-ms-trigger" data-ms-col="autor_nome" aria-haspopup="listbox" aria-expanded="false"><span class="emitidos-ms-label">Todos</span><span class="emitidos-ms-caret">▾</span></button></th>
+              <th><button type="button" class="emitidos-ms-trigger" data-ms-col="status" aria-haspopup="listbox" aria-expanded="false"><span class="emitidos-ms-label">Todos</span><span class="emitidos-ms-caret">▾</span></button></th>
+              <th><button type="button" class="emitidos-ms-trigger" data-ms-col="observacao" aria-haspopup="listbox" aria-expanded="false"><span class="emitidos-ms-label">Todos</span><span class="emitidos-ms-caret">▾</span></button></th>
+              <th colspan="3" style="text-align:right">
+                <span id="resumoFiltrosCol" class="field-help"></span>
+              </th>
             </tr>
           </thead>
           <tbody id="listaEmitidos"></tbody>
@@ -695,7 +774,7 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
         <button id="fecharExcluir" class="icon-button" type="button">×</button>
       </div>
       <div id="dadosExcluir"></div>
-      <p>O registro será marcado como EXCLUÍDO no controle online e a sequência ficará liberada para reemissão.</p>
+      <p>O registro será marcado como EXCLUÍDO no controle de emitidos e a sequência ficará liberada para reemissão.</p>
       <p id="statusExcluir" role="status"></p>
       <div class="dialog-actions">
         <button id="cancelarExcluir" class="button secondary" type="button">Cancelar</button>
@@ -705,7 +784,7 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
 
     <dialog id="confirmarEmissao">
       <div class="dialog-head">
-        <h2 id="tituloEmissao">Conferir emissão online</h2>
+        <h2 id="tituloEmissao">Conferir emissão</h2>
         <button type="button" class="icon-button" id="fecharEmissao">×</button>
       </div>
       <div id="dadosEmissao"></div>
@@ -730,8 +809,28 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
       </div>
     </dialog>
 
-    <footer>QUALIDADE ELECNOR · Sistema de Torque Online · Supabase</footer>
+    <footer>QUALIDADE ELECNOR · Sistema de Torque · Supabase</footer>
   </main>
+</div>
+<div id="emitidosMsMenu" class="emitidos-ms-menu" hidden role="dialog" aria-label="Filtro da coluna">
+  <div class="emitidos-ms-head">
+    <input type="search" id="emitidosMsSearch" placeholder="Pesquisar nesta coluna…" aria-label="Pesquisar opções do filtro">
+    <div class="emitidos-ms-actions">
+      <button type="button" id="emitidosMsMarcarTodos">Selecionar todos</button>
+      <button type="button" id="emitidosMsLimparCol">Limpar coluna</button>
+    </div>
+  </div>
+  <div class="emitidos-ms-list" id="emitidosMsList" role="listbox" aria-multiselectable="true"></div>
+  <div class="emitidos-ms-foot">
+    <span id="emitidosMsResumo">Todos</span>
+    <div class="emitidos-ms-foot-btns">
+      <button type="button" id="emitidosMsAmpliar" title="Ampliar ou voltar ao tamanho padrão">⤢ Ampliar</button>
+      <button type="button" id="emitidosMsFechar">Fechar</button>
+    </div>
+    <div id="emitidosMsResize" class="emitidos-ms-resize" title="Arraste para ampliar ou reduzir">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 3L3 11M11 7L7 11M11 10.5L10.5 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
+  </div>
 </div>
 <div id="impressao" aria-hidden="true"></div>
 <template id="formularioTorque"><section class="rtq-pagina"><div class="rtq-grade-area">
@@ -1110,7 +1209,7 @@ const RASCUNHOS_KEY = 'torque_rascunhos_locais_v1';
 let usuarioAtual = null;
 let conexaoPendente = null, leituraEmitidos = 0;
 let documento={},documentosDisciplina={},linhasPasta=[],sujo=false,ultimoDesenhoAutomatico='';
-let emitidos=[],pastasOrganizacao=[],disciplinaInterface='TUBULACAO',disciplinaEmitidos='TUBULACAO',emitindo=false,registroEditando=null;
+let emitidos=[],disciplinaInterface='TUBULACAO',disciplinaEmitidos='TUBULACAO',emitindo=false,registroEditando=null;
 
 const catalogo = BASE_TORQUE.instrumentos || [];
 const pastas = BASE_TORQUE.pastasCto || {};
@@ -1227,9 +1326,7 @@ function aplicarSessao(session) {
   limparImpressao();
   ++leituraEmitidos;
   emitidos = [];
-  pastasOrganizacao = [];
-  $('pastaFiltroEmitidos').options.length = 2;
-  $('pastaFiltroEmitidos').selectedIndex = 0;
+  limparFiltrosColunasEmitidos();
   document.dispatchEvent(new CustomEvent('torque:todos-emitidos', { detail: [] }));
   document.querySelectorAll('dialog[open]').forEach(dialogo => dialogo.close());
   $('gateForm').reset();
@@ -1841,7 +1938,7 @@ $('emitir').onclick = () => {
     <table><thead><tr><th>Item / Linha / TAG</th><th>Torque req.</th><th>Torque apl.</th></tr></thead>
     <tbody>${d.itens.map(x=>`<tr><td>${esc(x.identificacao||'—')}</td><td>${esc(x.requerido||'—')}</td><td>${esc(x.aplicado||'—')}</td></tr>`).join('')}</tbody></table>
   `;
-  $('tituloEmissao').textContent = registroEditando ? 'Confirmar edição do relatório' : 'Conferir emissão online';
+  $('tituloEmissao').textContent = registroEditando ? 'Confirmar edição do relatório' : 'Conferir emissão';
   $('statusEmissao').textContent = '';
   $('cancelarEmissao').textContent = 'Cancelar';
   $('confirmarEmitir').textContent = registroEditando ? 'Salvar alterações' : 'Confirmar emissão';
@@ -1991,6 +2088,309 @@ async function buscarTodosRelatorios() {
   return { data: [...porId.values()].sort((a, b) => (a.id < b.id ? 1 : a.id > b.id ? -1 : 0)), error: null };
 }
 
+const COLS_FILTRO_EMITIDOS = ['codigo', 'pasta', 'data', 'autor_nome', 'status', 'observacao'];
+const NOMES_MESES_PT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const filtrosColEmitidos = Object.fromEntries(COLS_FILTRO_EMITIDOS.map(c => [c, new Set()]));
+const mesesFiltroExpandidos = new Set();
+let colunaMenuFiltroAberta = null;
+const tamanhosMenuFiltro = {};
+let redimensionandoMenuFiltro = false;
+
+function tamanhoPadraoMenuFiltro(col) {
+  const largo = col === 'codigo' || col === 'observacao';
+  return {
+    width: Math.min(largo ? 400 : 290, window.innerWidth - 16),
+    height: Math.min(360, window.innerHeight - 24)
+  };
+}
+
+function tamanhoAmpliadoMenuFiltro() {
+  return {
+    width: Math.min(560, window.innerWidth - 16),
+    height: Math.min(540, window.innerHeight - 24)
+  };
+}
+
+function atualizarBotaoAmpliarMenu() {
+  const menu = $('emitidosMsMenu'), btn = $('emitidosMsAmpliar');
+  if (!menu || !btn || !colunaMenuFiltroAberta) return;
+  const padrao = tamanhoPadraoMenuFiltro(colunaMenuFiltroAberta);
+  const ampliado = menu.offsetWidth > padrao.width + 60 || menu.offsetHeight > padrao.height + 60;
+  btn.textContent = ampliado ? '⤡ Padrão' : '⤢ Ampliar';
+}
+
+function manterMenuFiltroNaTela() {
+  const menu = $('emitidosMsMenu');
+  if (!menu || menu.hidden) return;
+  const margem = 8;
+  const w = Math.min(menu.offsetWidth || 360, window.innerWidth - margem * 2);
+  const h = Math.min(menu.offsetHeight || 350, window.innerHeight - margem * 2);
+  const r = menu.getBoundingClientRect();
+  const left = Math.max(margem, Math.min(r.left, window.innerWidth - w - margem));
+  const top = Math.max(margem, Math.min(r.top, window.innerHeight - h - margem));
+  menu.style.left = left + 'px';
+  menu.style.top = top + 'px';
+}
+
+function valorColunaEmitido(r, col) {
+  return String(r?.[col] ?? '').trim();
+}
+
+function rotuloValorFiltro(v) {
+  return v === '' ? '(Vazio)' : v;
+}
+
+function chaveOrdenacaoDataBr(v) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+  return m ? Number(m[3] + m[2] + m[1]) : -1;
+}
+
+function infoMesDataBr(v) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+  if (!m) return null;
+  const mesNum = Number(m[2]);
+  if (mesNum < 1 || mesNum > 12) return null;
+  return {
+    chave: `${m[3]}-${m[2]}`,
+    mesAnoNum: `${m[2]}/${m[3]}`,
+    rotulo: `${NOMES_MESES_PT[mesNum - 1]} / ${m[3]}`,
+    ordem: Number(m[3] + m[2])
+  };
+}
+
+function sincronizarCheckboxesGruposFiltro() {
+  const listEl = $('emitidosMsList');
+  if (!listEl) return;
+  listEl.querySelectorAll('.emitidos-ms-group').forEach(grp => {
+    const mesCb = grp.querySelector('input[type="checkbox"][data-ms-month]');
+    if (!mesCb) return;
+    const diasCbs = [...grp.querySelectorAll('.emitidos-ms-group-items input[type="checkbox"][data-ms-val]')];
+    const marcados = diasCbs.filter(cb => cb.checked).length;
+    mesCb.checked = diasCbs.length > 0 && marcados === diasCbs.length;
+    mesCb.indeterminate = marcados > 0 && marcados < diasCbs.length;
+  });
+}
+
+function ordenarOpcoesColuna(col, valores) {
+  return [...valores].sort((a, b) => {
+    if (a === '' && b !== '') return 1;
+    if (b === '' && a !== '') return -1;
+    if (col === 'data') {
+      const da = chaveOrdenacaoDataBr(a), db = chaveOrdenacaoDataBr(b);
+      if (da !== db) return db - da;
+    }
+    return a.localeCompare(b, 'pt-BR', { numeric: true, sensitivity: 'base' });
+  });
+}
+
+function fecharMenuFiltroColuna() {
+  const menu = $('emitidosMsMenu');
+  if (menu) menu.hidden = true;
+  colunaMenuFiltroAberta = null;
+  document.querySelectorAll('.emitidos-ms-trigger.aberto').forEach(btn => {
+    btn.classList.remove('aberto');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function limparFiltrosColunasEmitidos() {
+  COLS_FILTRO_EMITIDOS.forEach(c => filtrosColEmitidos[c].clear());
+  mesesFiltroExpandidos.clear();
+  fecharMenuFiltroColuna();
+}
+
+function atualizarRotulosTriggersFiltro() {
+  document.querySelectorAll('.emitidos-ms-trigger').forEach(btn => {
+    const col = btn.dataset.msCol;
+    const sel = filtrosColEmitidos[col];
+    const lbl = btn.querySelector('.emitidos-ms-label');
+    if (!sel || !lbl) return;
+    if (sel.size === 0) {
+      lbl.textContent = 'Todos';
+      btn.classList.remove('ativo');
+      btn.title = 'Filtrar coluna (seleção múltipla)';
+    } else if (sel.size === 1) {
+      const unico = rotuloValorFiltro([...sel][0]);
+      lbl.textContent = unico;
+      btn.classList.add('ativo');
+      btn.title = 'Selecionado: ' + unico;
+    } else {
+      lbl.textContent = `${sel.size} selecionados`;
+      btn.classList.add('ativo');
+      btn.title = 'Selecionados: ' + [...sel].map(rotuloValorFiltro).join(', ');
+    }
+  });
+}
+
+function linhasBaseParaFiltro(ignorarColuna) {
+  const mostrarExcl = Boolean($('mostrarExcluidos')?.checked || filtrosColEmitidos.status.has('EXCLUÍDO') || ignorarColuna === 'status');
+  const modality = emitidos.filter(r => (r.escopo === 'TUB' ? 'TUBULACAO' : 'MECANICA') === disciplinaEmitidos);
+  return modality.filter(r => {
+    if (!mostrarExcl && r.excluido) return false;
+    for (const col of COLS_FILTRO_EMITIDOS) {
+      if (col === ignorarColuna) continue;
+      const sel = filtrosColEmitidos[col];
+      if (sel.size > 0 && !sel.has(valorColunaEmitido(r, col))) return false;
+    }
+    return true;
+  });
+}
+
+function atualizarResumoMenuFiltro() {
+  const resumo = $('emitidosMsResumo');
+  if (!resumo || !colunaMenuFiltroAberta) return;
+  const qtd = filtrosColEmitidos[colunaMenuFiltroAberta].size;
+  resumo.textContent = qtd === 0 ? 'Todos exibidos' : `${qtd} selecionado(s)`;
+}
+
+function renderListaOpcoesMenuFiltro(col) {
+  const listEl = $('emitidosMsList');
+  if (!listEl) return;
+  const termo = ($('emitidosMsSearch')?.value || '').trim().toLocaleLowerCase();
+  const base = linhasBaseParaFiltro(col);
+  const contagens = new Map();
+  for (const r of base) {
+    const val = valorColunaEmitido(r, col);
+    contagens.set(val, (contagens.get(val) || 0) + 1);
+  }
+  const sel = filtrosColEmitidos[col];
+  for (const v of sel) {
+    if (!contagens.has(v)) contagens.set(v, 0);
+  }
+
+  if (col === 'data') {
+    const gruposMap = new Map();
+    const outros = [];
+    for (const v of ordenarOpcoesColuna('data', contagens.keys())) {
+      const info = infoMesDataBr(v);
+      if (!info) {
+        if (!termo || rotuloValorFiltro(v).toLocaleLowerCase().includes(termo)) outros.push(v);
+        continue;
+      }
+      if (!gruposMap.has(info.chave)) {
+        gruposMap.set(info.chave, { ...info, dias: [] });
+      }
+      gruposMap.get(info.chave).dias.push(v);
+    }
+
+    const grupos = [...gruposMap.values()]
+      .sort((a, b) => b.ordem - a.ordem)
+      .map(g => {
+        if (!termo) return g;
+        const mesCasa = g.rotulo.toLocaleLowerCase().includes(termo)
+          || g.mesAnoNum.toLocaleLowerCase().includes(termo)
+          || g.chave.includes(termo);
+        const dias = mesCasa ? g.dias : g.dias.filter(d => d.toLocaleLowerCase().includes(termo));
+        return { ...g, dias };
+      })
+      .filter(g => g.dias.length > 0);
+
+    if (grupos.length === 0 && outros.length === 0) {
+      listEl.innerHTML = '<div class="emitidos-ms-empty">Nenhuma opção encontrada.</div>';
+    } else {
+      const htmlGrupos = grupos.map(g => {
+        const aberto = Boolean(termo) || mesesFiltroExpandidos.has(g.chave);
+        const totalMes = g.dias.reduce((acc, d) => acc + (contagens.get(d) || 0), 0);
+        const htmlDias = g.dias.map(v => {
+          const checked = sel.has(v) ? 'checked' : '';
+          const count = contagens.get(v) || 0;
+          return `<label class="emitidos-ms-opt" title="${esc(v)}"><input type="checkbox" data-ms-val="${esc(v)}" ${checked}><span class="emitidos-ms-opt-text">${esc(v)}</span><span class="emitidos-ms-opt-count">${count}</span></label>`;
+        }).join('');
+        return `<div class="emitidos-ms-group" data-ms-group="${esc(g.chave)}"><div class="emitidos-ms-group-head"><button type="button" class="emitidos-ms-toggle" data-ms-toggle="${esc(g.chave)}" aria-expanded="${aberto ? 'true' : 'false'}" title="${aberto ? 'Recolher mês' : 'Abrir dias do mês'}">${aberto ? '▾' : '▸'}</button><input type="checkbox" data-ms-month="${esc(g.chave)}" aria-label="Selecionar todo o mês ${esc(g.rotulo)}"><span class="emitidos-ms-group-label" data-ms-toggle="${esc(g.chave)}" title="Clique para ver os dias de ${esc(g.rotulo)}">${esc(g.rotulo)}</span><span class="emitidos-ms-opt-count">${totalMes}</span></div><div class="emitidos-ms-group-items"${aberto ? '' : ' hidden'}>${htmlDias}</div></div>`;
+      }).join('');
+      const htmlOutros = outros.map(v => {
+        const checked = sel.has(v) ? 'checked' : '';
+        const label = rotuloValorFiltro(v);
+        const count = contagens.get(v) || 0;
+        return `<label class="emitidos-ms-opt" title="${esc(label)}"><input type="checkbox" data-ms-val="${esc(v)}" ${checked}><span class="emitidos-ms-opt-text">${esc(label)}</span><span class="emitidos-ms-opt-count">${count}</span></label>`;
+      }).join('');
+      listEl.innerHTML = htmlGrupos + htmlOutros;
+      sincronizarCheckboxesGruposFiltro();
+    }
+    atualizarResumoMenuFiltro();
+    return;
+  }
+
+  const ordenados = ordenarOpcoesColuna(col, contagens.keys()).filter(v => {
+    if (!termo) return true;
+    return rotuloValorFiltro(v).toLocaleLowerCase().includes(termo);
+  });
+
+  if (ordenados.length === 0) {
+    listEl.innerHTML = '<div class="emitidos-ms-empty">Nenhuma opção encontrada.</div>';
+  } else {
+    listEl.innerHTML = ordenados.map(v => {
+      const checked = sel.has(v) ? 'checked' : '';
+      const label = rotuloValorFiltro(v);
+      const count = contagens.get(v) || 0;
+      return `<label class="emitidos-ms-opt" title="${esc(label)}"><input type="checkbox" data-ms-val="${esc(v)}" ${checked}><span class="emitidos-ms-opt-text">${esc(label)}</span><span class="emitidos-ms-opt-count">${count}</span></label>`;
+    }).join('');
+  }
+  atualizarResumoMenuFiltro();
+}
+
+function posicionarMenuFiltro(btn) {
+  const menu = $('emitidosMsMenu');
+  if (!menu || !btn) return;
+  const col = colunaMenuFiltroAberta || btn.dataset.msCol;
+  const salvo = tamanhosMenuFiltro[col] || tamanhoPadraoMenuFiltro(col);
+  const margem = 8;
+  const w = Math.max(260, Math.min(salvo.width, window.innerWidth - margem * 2));
+  const h = Math.max(220, Math.min(salvo.height, window.innerHeight - margem * 2));
+  menu.style.width = w + 'px';
+  menu.style.height = h + 'px';
+  menu.style.visibility = 'hidden';
+  menu.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const left = Math.max(margem, Math.min(r.left, window.innerWidth - w - margem));
+  let top = r.bottom + 4;
+  if (top + h > window.innerHeight - margem) {
+    top = Math.max(margem, r.top - h - 4);
+  }
+  menu.style.left = left + 'px';
+  menu.style.top = top + 'px';
+  menu.style.visibility = '';
+  atualizarBotaoAmpliarMenu();
+}
+
+function abrirMenuFiltroColuna(col, btn) {
+  fecharMenuExportarLista();
+  if (colunaMenuFiltroAberta === col && !$('emitidosMsMenu').hidden) {
+    fecharMenuFiltroColuna();
+    return;
+  }
+  fecharMenuFiltroColuna();
+  colunaMenuFiltroAberta = col;
+  btn.classList.add('aberto');
+  btn.setAttribute('aria-expanded', 'true');
+  if ($('emitidosMsSearch')) {
+    $('emitidosMsSearch').value = '';
+    $('emitidosMsSearch').placeholder = col === 'data'
+      ? 'Pesquisar mês ou data (ex.: dezembro, 12/2026)…'
+      : 'Pesquisar nesta coluna…';
+  }
+  renderListaOpcoesMenuFiltro(col);
+  posicionarMenuFiltro(btn);
+  $('emitidosMsSearch')?.focus();
+}
+
+function sincronizarBarraSuperiorEmitidos() {
+  const wrap = $('emitidosTableScroll');
+  const topScroll = $('emitidosTopScroll');
+  const inner = $('emitidosTopScrollInner');
+  const btnEsq = $('scrollEsqEmitidos');
+  const btnDir = $('scrollDirEmitidos');
+  const navBar = $('emitidosNavBar');
+  if (!wrap || !topScroll || !inner) return;
+  const sw = wrap.scrollWidth;
+  const cw = wrap.clientWidth;
+  inner.style.width = sw + 'px';
+  const temOverflow = sw > cw + 2;
+  if (navBar) navBar.hidden = !temOverflow;
+  if (btnEsq) btnEsq.disabled = wrap.scrollLeft <= 1;
+  if (btnDir) btnDir.disabled = wrap.scrollLeft + cw >= sw - 1;
+}
+
 async function carregarEmitidos() {
   if (!usuarioAtual) {
     $('statusEmitidos').textContent = 'Entre na aba Conta para consultar os relatórios.';
@@ -1998,19 +2398,15 @@ async function carregarEmitidos() {
   }
   const leitura = ++leituraEmitidos;
   $('statusEmitidos').textContent = 'Sincronizando com a nuvem…';
-  let resRel, resPastas;
+  let resRel;
   try {
-    [resRel, resPastas] = await Promise.all([
-      buscarTodosRelatorios(),
-      sb.from('pastas_virtuais_torque').select('*').eq('disciplina', disciplinaEmitidos)
-    ]);
-    if (resRel.error || resPastas.error) throw resRel.error || resPastas.error;
+    resRel = await buscarTodosRelatorios();
+    if (resRel.error) throw resRel.error;
   } catch (erro) {
     if (leitura === leituraEmitidos) $('statusEmitidos').textContent = 'Erro ao ler a nuvem. ' + mensagemNuvem(erro);
     return;
   }
   if (leitura !== leituraEmitidos) return;
-  pastasOrganizacao = resPastas.data || [];
   emitidos = (resRel.data || []).map(r => ({
     id: r.id,
     codigo: r.codigo,
@@ -2021,37 +2417,31 @@ async function carregarEmitidos() {
     excluido: r.status === 'EXCLUÍDO',
     observacao: r.observacao || '',
     escopo: r.escopo,
-    pasta_id: r.pasta_virtual_id || '',
-    oculto_local: Boolean(r.oculto_local),
     autor_email: r.autor_email || '',
     autor_nome: r.autor_nome || 'Histórico',
     dados_json: r.dados_json || null
   }));
-
-  const selecionada = $('pastaFiltroEmitidos').value || '__TODAS__';
-  $('pastaFiltroEmitidos').innerHTML = '<option value="__TODAS__">Todas as pastas</option><option value="__SEM_PASTA__">Sem pasta</option><option value="__OCULTOS__">Ocultos</option>' +
-    pastasOrganizacao.map(p => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
-  $('pastaFiltroEmitidos').value = ['__TODAS__','__SEM_PASTA__','__OCULTOS__'].includes(selecionada) || pastasOrganizacao.some(p=>p.id===selecionada) ? selecionada : '__TODAS__';
 
   document.dispatchEvent(new CustomEvent('torque:todos-emitidos', { detail: emitidos }));
   renderEmitidos();
 }
 
 function renderEmitidos() {
-  const query = $('buscarEmitidos').value.trim().toLocaleLowerCase();
-  const folderFilter = $('pastaFiltroEmitidos').value;
-  const modality = emitidos.filter(r => (r.escopo === 'TUB' ? 'TUBULACAO' : 'MECANICA') === disciplinaEmitidos);
-  const rows = modality.filter(r => {
-    const hiddenFolder = folderFilter === '__OCULTOS__';
-    if (!$('mostrarExcluidos').checked && (r.excluido || (r.oculto_local && !hiddenFolder))) return false;
-    const folderName = pastasOrganizacao.find(f => f.id === r.pasta_id)?.nome || '';
-    if (query && ![r.codigo, r.pasta, r.status, r.observacao, r.autor_nome, r.autor_email, folderName].some(v => String(v).toLocaleLowerCase().includes(query))) return false;
-    if (hiddenFolder) return Boolean(r.oculto_local && !r.excluido);
-    return folderFilter === '__TODAS__' || (folderFilter === '__SEM_PASTA__' ? !r.pasta_id : r.pasta_id === folderFilter);
+  const mostrarExcl = Boolean($('mostrarExcluidos')?.checked || filtrosColEmitidos.status.has('EXCLUÍDO'));
+
+  $('emitidosTabs')?.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset.disciplina === disciplinaEmitidos);
   });
 
-  const options = r => '<option value="" ' + (!r.pasta_id ? 'selected' : '') + '>Sem pasta</option>' +
-    pastasOrganizacao.map(f => `<option value="${esc(f.id)}" ${f.id === r.pasta_id ? 'selected' : ''}>${esc(f.nome)}</option>`).join('');
+  const modality = emitidos.filter(r => (r.escopo === 'TUB' ? 'TUBULACAO' : 'MECANICA') === disciplinaEmitidos);
+  const rows = modality.filter(r => {
+    if (!mostrarExcl && r.excluido) return false;
+    for (const col of COLS_FILTRO_EMITIDOS) {
+      const sel = filtrosColEmitidos[col];
+      if (sel.size > 0 && !sel.has(valorColunaEmitido(r, col))) return false;
+    }
+    return true;
+  });
 
   $('listaEmitidos').innerHTML = rows.map(r => `
     <tr>
@@ -2061,16 +2451,24 @@ function renderEmitidos() {
       <td><span class="author-pill" title="${esc(r.autor_email)}">👤 ${esc(r.autor_nome)}</span></td>
       <td>${esc(r.status)}</td>
       <td>${esc(r.observacao)}</td>
-      <td><select data-pasta-emitido="${esc(r.codigo)}">${options(r)}</select></td>
       <td><button type="button" class="button secondary" data-baixar-excel="${r.id}">Baixar Excel</button></td>
       <td><button type="button" class="button secondary" data-baixar-pdf="${r.id}">Gerar PDF</button></td>
     </tr>
-  `).join('') || '<tr><td colspan="10">Nenhum relatório encontrado nesta modalidade e pasta.</td></tr>';
+  `).join('') || '<tr><td colspan="9">Nenhum relatório encontrado com os filtros aplicados.</td></tr>';
+
+  atualizarRotulosTriggersFiltro();
+
+  const totalFiltros = COLS_FILTRO_EMITIDOS.filter(c => filtrosColEmitidos[c].size > 0).length;
+  if ($('resumoFiltrosCol')) {
+    $('resumoFiltrosCol').textContent = totalFiltros ? `${totalFiltros} filtro(s) ativo(s)` : '';
+  }
 
   $('statusEmitidos').textContent = usuarioAtual
     ? `${rows.length} de ${modality.length} registros na nuvem (${disciplinaEmitidos === 'MECANICA' ? 'Mecânica' : 'Tubulação'}).`
     : 'Entre na aba Conta para consultar os relatórios.';
+  if ($('emitidosExportMenu') && !$('emitidosExportMenu').hidden) atualizarResumoExportarLista();
   document.dispatchEvent(new CustomEvent('torque:emitidos', { detail: rows }));
+  requestAnimationFrame(sincronizarBarraSuperiorEmitidos);
 }
 
 $('listaEmitidos').addEventListener('click', e => {
@@ -2082,23 +2480,315 @@ $('listaEmitidos').addEventListener('click', e => {
   exportarRelatorio(reg, btnXls ? 'excel' : 'pdf', $('statusEmitidos'));
 });
 
-$('disciplinaEmitidos').onchange = () => { disciplinaEmitidos = $('disciplinaEmitidos').value; $('pastaFiltroEmitidos').value = '__TODAS__'; carregarEmitidos(); };
-$('pastaFiltroEmitidos').onchange = renderEmitidos;
-$('criarPastaEmitidos').onclick = async () => {
-  if (!usuarioAtual) { $('verConta').click(); return; }
-  const nome = $('novaPastaEmitidos').value.trim(); if (!nome) return;
-  const id = 'p_' + Date.now();
-  const { error } = await sb.from('pastas_virtuais_torque').insert({ id, disciplina: disciplinaEmitidos, nome });
-  if (error) { $('statusEmitidos').textContent = mensagemNuvem(error); return; }
-  $('novaPastaEmitidos').value = '';
-  await carregarEmitidos();
+$('emitidosTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-disciplina]');
+  if (!b) return;
+  disciplinaEmitidos = b.dataset.disciplina;
+  $('disciplinaEmitidos').value = disciplinaEmitidos;
+  limparFiltrosColunasEmitidos();
+  renderEmitidos();
+});
+$('disciplinaEmitidos').onchange = () => {
+  disciplinaEmitidos = $('disciplinaEmitidos').value;
+  limparFiltrosColunasEmitidos();
+  carregarEmitidos();
 };
-$('mostrarExcluidos').onchange = renderEmitidos;
-$('buscarEmitidos').oninput = renderEmitidos;
+$('mostrarExcluidos').onchange = () => {
+  if (colunaMenuFiltroAberta) renderListaOpcoesMenuFiltro(colunaMenuFiltroAberta);
+  renderEmitidos();
+};
+$('limparFiltrosEmitidos').onclick = () => {
+  limparFiltrosColunasEmitidos();
+  renderEmitidos();
+};
 $('atualizarEmitidos').onclick = carregarEmitidos;
+
+/* Eventos do filtro multi-seleção por coluna */
+$('emitidosFilterRow')?.addEventListener('click', e => {
+  const btn = e.target.closest('.emitidos-ms-trigger');
+  if (!btn) return;
+  abrirMenuFiltroColuna(btn.dataset.msCol, btn);
+});
+$('emitidosMsSearch')?.addEventListener('input', () => {
+  if (colunaMenuFiltroAberta) renderListaOpcoesMenuFiltro(colunaMenuFiltroAberta);
+});
+$('emitidosMsList')?.addEventListener('click', e => {
+  const toggleEl = e.target.closest('[data-ms-toggle]');
+  if (!toggleEl) return;
+  const chave = toggleEl.dataset.msToggle;
+  const grp = toggleEl.closest('.emitidos-ms-group');
+  const itemsEl = grp?.querySelector('.emitidos-ms-group-items');
+  const btnEl = grp?.querySelector('.emitidos-ms-toggle');
+  if (!itemsEl) return;
+  const abrir = itemsEl.hidden;
+  itemsEl.hidden = !abrir;
+  if (abrir) mesesFiltroExpandidos.add(chave);
+  else mesesFiltroExpandidos.delete(chave);
+  if (btnEl) {
+    btnEl.textContent = abrir ? '▾' : '▸';
+    btnEl.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    btnEl.title = abrir ? 'Recolher mês' : 'Abrir dias do mês';
+  }
+});
+$('emitidosMsList')?.addEventListener('change', e => {
+  if (!colunaMenuFiltroAberta) return;
+  const sel = filtrosColEmitidos[colunaMenuFiltroAberta];
+  const mesCb = e.target.closest('input[type="checkbox"][data-ms-month]');
+  if (mesCb) {
+    const grp = mesCb.closest('.emitidos-ms-group');
+    grp?.querySelectorAll('.emitidos-ms-group-items input[type="checkbox"][data-ms-val]').forEach(cb => {
+      cb.checked = mesCb.checked;
+      if (mesCb.checked) sel.add(cb.dataset.msVal);
+      else sel.delete(cb.dataset.msVal);
+    });
+    mesCb.indeterminate = false;
+    atualizarResumoMenuFiltro();
+    renderEmitidos();
+    return;
+  }
+  const cb = e.target.closest('input[type="checkbox"][data-ms-val]');
+  if (!cb) return;
+  if (cb.checked) sel.add(cb.dataset.msVal);
+  else sel.delete(cb.dataset.msVal);
+  sincronizarCheckboxesGruposFiltro();
+  atualizarResumoMenuFiltro();
+  renderEmitidos();
+});
+$('emitidosMsMarcarTodos')?.addEventListener('click', () => {
+  if (!colunaMenuFiltroAberta) return;
+  const sel = filtrosColEmitidos[colunaMenuFiltroAberta];
+  $('emitidosMsList')?.querySelectorAll('input[type="checkbox"][data-ms-val]').forEach(cb => {
+    cb.checked = true;
+    sel.add(cb.dataset.msVal);
+  });
+  sincronizarCheckboxesGruposFiltro();
+  atualizarResumoMenuFiltro();
+  renderEmitidos();
+});
+$('emitidosMsLimparCol')?.addEventListener('click', () => {
+  if (!colunaMenuFiltroAberta) return;
+  filtrosColEmitidos[colunaMenuFiltroAberta].clear();
+  $('emitidosMsList')?.querySelectorAll('input[type="checkbox"][data-ms-val]').forEach(cb => {
+    cb.checked = false;
+  });
+  sincronizarCheckboxesGruposFiltro();
+  atualizarResumoMenuFiltro();
+  renderEmitidos();
+});
+$('emitidosMsAmpliar')?.addEventListener('click', () => {
+  const menu = $('emitidosMsMenu');
+  if (!menu || !colunaMenuFiltroAberta) return;
+  const padrao = tamanhoPadraoMenuFiltro(colunaMenuFiltroAberta);
+  const jaAmpliado = menu.offsetWidth > padrao.width + 60 || menu.offsetHeight > padrao.height + 60;
+  const alvo = jaAmpliado ? padrao : tamanhoAmpliadoMenuFiltro();
+  menu.style.width = alvo.width + 'px';
+  menu.style.height = alvo.height + 'px';
+  tamanhosMenuFiltro[colunaMenuFiltroAberta] = { width: alvo.width, height: alvo.height };
+  manterMenuFiltroNaTela();
+  atualizarBotaoAmpliarMenu();
+});
+(() => {
+  const handle = $('emitidosMsResize');
+  const menu = $('emitidosMsMenu');
+  if (!handle || !menu) return;
+  let inicioX = 0, inicioY = 0, largIni = 0, altIni = 0, ativo = false;
+  function aoMover(e) {
+    if (!ativo) return;
+    const r = menu.getBoundingClientRect();
+    const maxW = Math.max(260, window.innerWidth - r.left - 8);
+    const maxH = Math.max(220, window.innerHeight - r.top - 8);
+    const novaW = Math.max(260, Math.min(maxW, Math.round(largIni + (e.clientX - inicioX))));
+    const novaH = Math.max(220, Math.min(maxH, Math.round(altIni + (e.clientY - inicioY))));
+    menu.style.width = novaW + 'px';
+    menu.style.height = novaH + 'px';
+    if (colunaMenuFiltroAberta) {
+      tamanhosMenuFiltro[colunaMenuFiltroAberta] = { width: novaW, height: novaH };
+    }
+    atualizarBotaoAmpliarMenu();
+  }
+  function aoSoltar() {
+    if (!ativo) return;
+    ativo = false;
+    window.removeEventListener('pointermove', aoMover);
+    window.removeEventListener('pointerup', aoSoltar);
+    window.removeEventListener('pointercancel', aoSoltar);
+    setTimeout(() => { redimensionandoMenuFiltro = false; }, 0);
+  }
+  handle.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    ativo = true;
+    redimensionandoMenuFiltro = true;
+    inicioX = e.clientX;
+    inicioY = e.clientY;
+    largIni = menu.offsetWidth;
+    altIni = menu.offsetHeight;
+    window.addEventListener('pointermove', aoMover);
+    window.addEventListener('pointerup', aoSoltar);
+    window.addEventListener('pointercancel', aoSoltar);
+  });
+})();
+$('emitidosMsFechar')?.addEventListener('click', fecharMenuFiltroColuna);
+document.addEventListener('click', e => {
+  if (!colunaMenuFiltroAberta || redimensionandoMenuFiltro) return;
+  if (e.target.closest('#emitidosMsMenu') || e.target.closest('.emitidos-ms-trigger')) return;
+  fecharMenuFiltroColuna();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && colunaMenuFiltroAberta) fecharMenuFiltroColuna();
+});
+window.addEventListener('resize', () => { if (colunaMenuFiltroAberta) fecharMenuFiltroColuna(); });
+window.addEventListener('scroll', e => {
+  if (!colunaMenuFiltroAberta) return;
+  if (e.target && e.target.closest && e.target.closest('#emitidosMsMenu')) return;
+  fecharMenuFiltroColuna();
+}, true);
+
+/* Exportação minimalista de lista de relatórios emitidos (.xlsx) */
+function fecharMenuExportarLista() {
+  const menu = $('emitidosExportMenu');
+  const btn = $('btnExportarLista');
+  if (menu) menu.hidden = true;
+  if (btn) {
+    btn.classList.remove('aberto');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function registrosPorDisciplinaExport(disc, incluirExcl) {
+  return emitidos
+    .filter(r => (r.escopo === 'TUB' ? 'TUBULACAO' : 'MECANICA') === disc && (incluirExcl || !r.excluido))
+    .sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || ''), 'pt-BR', { numeric: true, sensitivity: 'base' }));
+}
+
+function atualizarResumoExportarLista() {
+  const incluirExcl = Boolean($('expIncluirExcluidos')?.checked);
+  const tub = registrosPorDisciplinaExport('TUBULACAO', incluirExcl);
+  const mec = registrosPorDisciplinaExport('MECANICA', incluirExcl);
+  if ($('expCountTub')) $('expCountTub').textContent = tub.length;
+  if ($('expCountMec')) $('expCountMec').textContent = mec.length;
+  const total = ($('expDiscTub')?.checked ? tub.length : 0) + ($('expDiscMec')?.checked ? mec.length : 0);
+  if ($('expResumoQtd')) $('expResumoQtd').textContent = `${total} registro(s)`;
+  const btnGo = $('btnConfirmarExportLista');
+  if (btnGo) btnGo.disabled = total === 0 || (!$('expDiscTub')?.checked && !$('expDiscMec')?.checked);
+}
+
+function exportarListaEmitidosExcel() {
+  const usarTub = Boolean($('expDiscTub')?.checked);
+  const usarMec = Boolean($('expDiscMec')?.checked);
+  const incluirExcl = Boolean($('expIncluirExcluidos')?.checked);
+  if (!usarTub && !usarMec) return;
+
+  const grupos = [];
+  if (usarTub) grupos.push({ nomeAba: 'Tubulação', slug: 'Tubulacao', itens: registrosPorDisciplinaExport('TUBULACAO', incluirExcl) });
+  if (usarMec) grupos.push({ nomeAba: 'Mecânica', slug: 'Mecanica', itens: registrosPorDisciplinaExport('MECANICA', incluirExcl) });
+
+  const total = grupos.reduce((acc, g) => acc + g.itens.length, 0);
+  if (total === 0) {
+    $('statusEmitidos').textContent = 'Nenhum registro disponível para exportar com as opções selecionadas.';
+    return;
+  }
+
+  const wb = XLSX.utils.book_new();
+  const cabecalho = ['Nº ENEVA', 'PASTA Nº', 'DATA', 'EMITIDO POR', 'STATUS', 'OBSERVAÇÃO'];
+
+  for (const g of grupos) {
+    const linhas = [cabecalho];
+    for (const r of g.itens) {
+      linhas.push([
+        String(r.codigo || ''),
+        String(r.pasta || ''),
+        String(r.data || ''),
+        String(r.autor_nome || ''),
+        String(r.status || ''),
+        String(r.observacao || '')
+      ]);
+    }
+    const ws = XLSX.utils.aoa_to_sheet(linhas);
+    ws['!cols'] = [
+      { wch: 36 },
+      { wch: 12 },
+      { wch: 13 },
+      { wch: 24 },
+      { wch: 13 },
+      { wch: 36 }
+    ];
+    ws['!autofilter'] = { ref: `A1:F${linhas.length}` };
+    XLSX.utils.book_append_sheet(wb, ws, g.nomeAba);
+  }
+
+  const hoje = new Date();
+  const dataArq = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+  const sufixo = grupos.map(g => g.slug).join('_');
+  const nomeArquivo = `Lista_Relatorios_${sufixo}_${dataArq}.xlsx`;
+  XLSX.writeFile(wb, nomeArquivo);
+  fecharMenuExportarLista();
+  $('statusEmitidos').textContent = `Lista exportada (${total} registro(s)): ${nomeArquivo}`;
+}
+
+$('btnExportarLista')?.addEventListener('click', e => {
+  e.stopPropagation();
+  const menu = $('emitidosExportMenu');
+  const btn = $('btnExportarLista');
+  if (!menu || !btn) return;
+  const abrir = menu.hidden;
+  fecharMenuFiltroColuna();
+  if (abrir) {
+    atualizarResumoExportarLista();
+    menu.hidden = false;
+    btn.classList.add('aberto');
+    btn.setAttribute('aria-expanded', 'true');
+  } else {
+    fecharMenuExportarLista();
+  }
+});
+$('expDiscTub')?.addEventListener('change', atualizarResumoExportarLista);
+$('expDiscMec')?.addEventListener('change', atualizarResumoExportarLista);
+$('expIncluirExcluidos')?.addEventListener('change', atualizarResumoExportarLista);
+$('btnConfirmarExportLista')?.addEventListener('click', exportarListaEmitidosExcel);
+document.addEventListener('click', e => {
+  if ($('emitidosExportMenu') && !$('emitidosExportMenu').hidden) {
+    if (!e.target.closest('#emitidosExportWrap')) fecharMenuExportarLista();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fecharMenuExportarLista();
+});
+
+/* Sincronização da barra de rolagem horizontal superior e botões ◀ / ▶ */
+(() => {
+  const wrap = $('emitidosTableScroll');
+  const topScroll = $('emitidosTopScroll');
+  let travado = false;
+  if (wrap && topScroll) {
+    topScroll.addEventListener('scroll', () => {
+      if (travado) return;
+      travado = true;
+      wrap.scrollLeft = topScroll.scrollLeft;
+      sincronizarBarraSuperiorEmitidos();
+      travado = false;
+    });
+    wrap.addEventListener('scroll', () => {
+      if (travado) return;
+      travado = true;
+      topScroll.scrollLeft = wrap.scrollLeft;
+      sincronizarBarraSuperiorEmitidos();
+      travado = false;
+    });
+  }
+  $('scrollEsqEmitidos')?.addEventListener('click', () => {
+    wrap?.scrollBy({ left: -340, behavior: 'smooth' });
+  });
+  $('scrollDirEmitidos')?.addEventListener('click', () => {
+    wrap?.scrollBy({ left: 340, behavior: 'smooth' });
+  });
+  window.addEventListener('resize', sincronizarBarraSuperiorEmitidos);
+})();
 
 /* === NAVEGAÇÃO ENTRE ABAS === */
 function ativarAba(aba) {
+  fecharMenuFiltroColuna();
+  fecharMenuExportarLista();
   $('painelRelatorio').hidden = (aba !== 'TUBULACAO' && aba !== 'MECANICA');
   $('painelEmitidos').hidden = (aba !== 'EMITIDOS');
   $('painelConta').hidden = (aba !== 'CONTA');
@@ -2124,6 +2814,7 @@ $('verEmitidos').onclick = () => {
   ativarAba('EMITIDOS');
   disciplinaEmitidos = disciplinaInterface;
   $('disciplinaEmitidos').value = disciplinaEmitidos;
+  requestAnimationFrame(sincronizarBarraSuperiorEmitidos);
   carregarEmitidos();
 };
 $('verConta').onclick = () => {
@@ -2258,67 +2949,16 @@ verificarSessao();
 </script>
 
 <script>
-/* === EXCLUSÃO E ORGANIZAÇÃO DE PASTAS NA NUVEM SUPABASE === */
+/* === EXCLUSÃO E EDIÇÃO NA NUVEM SUPABASE === */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const folder = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  let registros=[],registroAlvo=null,allRecords=[];
-
-  const panel = $('painelEmitidos');
-  const controls = panel.querySelectorAll('.torque-tools');
-  const tabs = document.createElement('div');
-  tabs.className = 'emitidos-tabs';
-  tabs.innerHTML = '<button type="button" data-disciplina="TUBULACAO">Tubulação</button><button type="button" data-disciplina="MECANICA">Mecânica</button>';
-  const heading = document.createElement('h3');
-  heading.className = 'emitidos-folders-heading';
-  const cards = document.createElement('div');
-  cards.className = 'emitidos-folder-cards';
-  controls[0].before(tabs, heading, cards);
-  controls[0].classList.add('emitidos-legacy-controls');
-  controls[1].classList.add('emitidos-search-controls');
-
-  function refreshCards(records) {
-    const discipline = $('disciplinaEmitidos').value;
-    heading.textContent = 'Pastas de ' + (discipline === 'MECANICA' ? 'Mecânica' : 'Tubulação');
-    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.disciplina === discipline));
-    const matching = records.filter(r => (discipline === 'TUBULACAO' ? r.escopo === 'TUB' : r.escopo !== 'TUB'));
-    const available = matching.filter(r => $('mostrarExcluidos').checked || (!r.excluido && !r.oculto_local));
-    const hiddenCount = matching.filter(r => r.oculto_local && !r.excluido).length;
-    const realFolders = Array.from($('pastaFiltroEmitidos').options).filter(o => !['__TODAS__', '__SEM_PASTA__', '__OCULTOS__'].includes(o.value));
-    const options = [
-      {id: '__TODAS__', nome: 'Todas', count: available.length},
-      {id: '__SEM_PASTA__', nome: 'Sem pasta', count: available.filter(r => !r.pasta_id).length},
-      ...(hiddenCount > 0 ? [{id: '__OCULTOS__', nome: 'Ocultos', count: hiddenCount}] : []),
-      ...realFolders.map(o => ({id: o.value, nome: o.textContent, count: available.filter(r => r.pasta_id === o.value).length}))
-    ];
-    cards.innerHTML = options.map(o => `<button type="button" class="emitidos-folder-card ${$('pastaFiltroEmitidos').value === o.id ? 'active' : ''}" data-folder="${esc(o.id)}">${folder}<span><strong>${esc(o.nome)}</strong><small>${o.count} ${o.count === 1 ? 'relatório' : 'relatórios'}</small></span></button>`).join('') + `<button type="button" class="emitidos-new-folder" id="abrirNovaPasta">${folder}<strong>+ Nova pasta</strong></button>`;
-  }
-
-  tabs.addEventListener('click', e => {
-    const b = e.target.closest('[data-disciplina]'); if (!b) return;
-    $('disciplinaEmitidos').value = b.dataset.disciplina;
-    $('disciplinaEmitidos').dispatchEvent(new Event('change'));
-  });
-  cards.addEventListener('click', e => {
-    const c = e.target.closest('[data-folder]');
-    if (c) { $('pastaFiltroEmitidos').value = c.dataset.folder; $('pastaFiltroEmitidos').dispatchEvent(new Event('change')); }
-    if (e.target.closest('#abrirNovaPasta')) {
-      const val = window.prompt('Nome da nova pasta:', '');
-      if (val) { $('novaPastaEmitidos').value = val; $('criarPastaEmitidos').click(); }
-    }
-  });
+  let registros=[],registroAlvo=null;
 
   $('listaEmitidos').addEventListener('click', async e => {
-    const org = e.target.closest('[data-organize]');
     const edit = e.target.closest('[data-editar]');
     const exc = e.target.closest('[data-excluir]');
-    if (org) {
-      const { error } = await sb.from('relatorios_torque').update({ pasta_virtual_id: org.dataset.folderId }).eq('codigo', org.dataset.organize);
-      if (error) { $('statusEmitidos').textContent = mensagemNuvem(error); return; }
-      document.dispatchEvent(new Event('torque:recarregar-controle'));
-    }
     if (edit) {
       const reg = registros[Number(edit.dataset.editar)];
       if (reg) document.dispatchEvent(new CustomEvent('torque:editar-emitido', { detail: reg }));
@@ -2342,51 +2982,12 @@ verificarSessao();
     document.dispatchEvent(new Event('torque:recarregar-controle'));
   };
 
-
-  /* Menu "Organizar": posicionado via getBoundingClientRect, um aberto por vez, fecha ao rolar/redimensionar/clicar fora. */
-  function fecharMenusOrganizar(exceto) {
-    document.querySelectorAll('.emitidos-organize[open]').forEach(d => { if (d !== exceto) d.removeAttribute('open'); });
-  }
-  function posicionarMenuOrganizar(details) {
-    const summary = details.querySelector('summary'), menu = details.querySelector(':scope > div');
-    if (!summary || !menu) return;
-    const r = summary.getBoundingClientRect();
-    menu.style.visibility = 'hidden';
-    const w = menu.offsetWidth, h = menu.offsetHeight, margem = 8;
-    const left = Math.max(margem, Math.min(r.left, window.innerWidth - w - margem));
-    let top = r.bottom + 4;
-    if (top + h > window.innerHeight - margem) top = Math.max(margem, r.top - h - 4);
-    menu.style.left = left + 'px';
-    menu.style.top = top + 'px';
-    menu.style.visibility = '';
-  }
-  document.addEventListener('toggle', e => {
-    const d = e.target;
-    if (!d.matches || !d.matches('.emitidos-organize')) return;
-    if (d.open) { fecharMenusOrganizar(d); posicionarMenuOrganizar(d); }
-  }, true);
-  window.addEventListener('scroll', e => {
-    if (e.target && e.target.closest && e.target.closest('.emitidos-organize')) return;
-    fecharMenusOrganizar();
-  }, true);
-  window.addEventListener('resize', () => fecharMenusOrganizar());
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.emitidos-organize')) fecharMenusOrganizar();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenusOrganizar(); });
-
-  document.addEventListener('torque:todos-emitidos', e => { allRecords = e.detail; });
   document.addEventListener('torque:emitidos', e => {
     registros = e.detail;
     Array.from($('listaEmitidos').rows).forEach((row, idx) => {
       const r = registros[idx]; if (!r) return;
-      const select = row.querySelector('[data-pasta-emitido]');
-      if (select) {
-        const cell = select.closest('td');
-        const opts = Array.from(select.options).map(o => `<button type="button" data-organize="${esc(r.codigo)}" data-folder-id="${esc(o.value)}">${folder}${esc(o.textContent)}</button>`).join('');
-        cell.innerHTML = `<details class="emitidos-organize"><summary>${folder} Organizar</summary><div>${opts}</div></details>`;
-      }
       const td = document.createElement('td');
+      td.className = 'emitidos-acoes-cell';
       if (!r.excluido) {
         td.innerHTML = `<button type="button" class="button secondary" data-excluir="${idx}">Excluir</button> <button type="button" class="button secondary" data-editar="${idx}">Editar</button>`;
       } else {
@@ -2394,7 +2995,6 @@ verificarSessao();
       }
       row.append(td);
     });
-    refreshCards(allRecords);
   });
 })();
 </script>
