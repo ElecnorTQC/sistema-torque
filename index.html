@@ -412,6 +412,9 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
 .composicao-eneva-mec input[name="sequencia_manual"]{border-color:#0057a6}
 .btn-sutil-prefixo{padding:7px 10px;font-size:11px;font-weight:600;border-radius:6px;border:1px solid #d5e1ee;background:#f8fbff;color:#4a6782;line-height:1.2}
 .btn-sutil-prefixo:hover{background:#eaf2fc;color:#004b83;border-color:#b8cde4}
+.pasta-alerta-bloqueio{margin:8px 24px 12px;padding:11px 14px;background:#fff1ef;border:1px solid #f3c6c4;border-left:4px solid #be4d4b;border-radius:6px;color:#8a2c29;font-size:12.5px;line-height:1.45}
+.pasta-alerta-bloqueio strong{color:#6f1d1b}
+input[name="pasta"][aria-invalid="true"]{border-color:#be4d4b!important;background:#fff9f8!important}
 
 /* === Aba Conta e Login === */
 .conta-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px;background:#f7fafd;border:1px solid #dce6f2;border-radius:10px;margin-bottom:22px}
@@ -606,6 +609,7 @@ textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #d5e1e7;bor
         </div>
 
         <p id="origem" class="torque-status">Informe a pasta para carregar linhas e dados de CTO.</p>
+        <div id="alertaPastaDuplicada" class="pasta-alerta-bloqueio" role="alert" hidden></div>
 
         <div class="torque-tools">
           <h3>Itens torqueados</h3>
@@ -1671,6 +1675,7 @@ function preencher(d, editando=null){
   definirModoEdicao(editando);
   sujo=false;documentosDisciplina[d.disciplina||'TUBULACAO']=d;
   document.dispatchEvent(new CustomEvent('torque:modo',{detail:{disciplina:d.disciplina||'TUBULACAO'}}));
+  atualizarAlertaPastaDuplicada();
 }
 
 function trocarDisciplina(disciplina){
@@ -1689,9 +1694,81 @@ function cadastroDaPasta(){
   aplicarCadastro(opcoes.length===1?opcoes[0]:null);
 }
 $('opcaoPasta').onchange=()=>{const opcoes=pastas[chavePasta($('relatorio').elements.pasta.value)]||[];aplicarCadastro(opcoes[$('opcaoPasta').value]);sujo=true;};
+function disciplinaDoEscopo(escopo) {
+  return escopo === 'TUB' ? 'TUBULACAO' : 'MECANICA';
+}
+
+function rotuloDisciplina(disc) {
+  return disc === 'MECANICA' ? 'Mecânica' : 'Tubulação';
+}
+
+function buscarDuplicidadePastaLocal(pasta, disciplina, ignorarId = null) {
+  const chave = chavePasta(pasta);
+  if (!chave) return null;
+  return emitidos.find(r =>
+    !r.excluido &&
+    r.status !== 'EXCLUÍDO' &&
+    disciplinaDoEscopo(r.escopo) === disciplina &&
+    (ignorarId == null || String(r.id) !== String(ignorarId)) &&
+    chavePasta(r.pasta) === chave
+  ) || null;
+}
+
+async function buscarDuplicidadePastaNuvem(pasta, disciplina, ignorarId = null) {
+  const chave = chavePasta(pasta);
+  if (!chave) return null;
+  const local = buscarDuplicidadePastaLocal(pasta, disciplina, ignorarId);
+  if (local) return local;
+  if (!usuarioAtual) return null;
+  try {
+    const { data, error } = await sb
+      .from('relatorios_torque')
+      .select('id, codigo, pasta, escopo, status, data_inspecao, autor_nome')
+      .neq('status', 'EXCLUÍDO');
+    if (error || !Array.isArray(data)) return null;
+    return data.find(r =>
+      disciplinaDoEscopo(r.escopo) === disciplina &&
+      (ignorarId == null || String(r.id) !== String(ignorarId)) &&
+      chavePasta(r.pasta) === chave
+    ) || null;
+  } catch {
+    return null;
+  }
+}
+
+function textoBloqueioPasta(dup, pastaFmt, disciplina) {
+  const nomeDisc = rotuloDisciplina(disciplina);
+  const dataInfo = dup.data || dup.data_inspecao ? ` em ${dup.data || dup.data_inspecao}` : '';
+  const autorInfo = dup.autor_nome ? ` por ${dup.autor_nome}` : '';
+  return `Pasta ${pastaFmt} já possui relatório emitido em ${nomeDisc} (${dup.codigo}${dataInfo}${autorInfo}). Não é permitido emitir outro relatório para a mesma pasta sem excluir o anterior.`;
+}
+
+function atualizarAlertaPastaDuplicada() {
+  const alerta = $('alertaPastaDuplicada');
+  const pastaInput = $('relatorio')?.elements?.pasta;
+  if (!alerta || !pastaInput) return;
+  const pastaFmt = TorqueDados.formatarPasta(pastaInput.value || '');
+  const disc = documento.disciplina || 'TUBULACAO';
+  const dup = buscarDuplicidadePastaLocal(pastaFmt, disc, registroEditando?.id);
+  if (dup) {
+    pastaInput.setAttribute('aria-invalid', 'true');
+    alerta.innerHTML = `<strong>Emissão bloqueada:</strong> ${esc(textoBloqueioPasta(dup, pastaFmt, disc))}`;
+    alerta.hidden = false;
+  } else {
+    pastaInput.removeAttribute('aria-invalid');
+    alerta.hidden = true;
+    alerta.textContent = '';
+  }
+}
+
+$('cabecalho').addEventListener('input', e => {
+  if (e.target.name === 'pasta') atualizarAlertaPastaDuplicada();
+});
+
 $('cabecalho').onchange=e=>{
   if(e.target.name!=='pasta')return;
   e.target.value=TorqueDados.formatarPasta(e.target.value);
+  atualizarAlertaPastaDuplicada();
   if(documento.disciplina==='MECANICA'){sujo=true;return;}
   const d=coletar();d.itens.forEach(x=>x.identificacao='');d.desenho='';documento=d;renderItens();$('relatorio').elements.desenho.value='';
   cadastroDaPasta();atualizarOrigem();sujo=true;
@@ -1918,6 +1995,13 @@ $('emitir').onclick = () => {
   const d = coletar();
   const mPasta = /^(\d+)([A-Z]*)$/i.exec(String(d.pasta || ''));
   if (!d.pasta || !/^\d+[A-Z]*$/i.test(d.pasta) || !mPasta || Number(mPasta[1]) <= 0) { mensagem('Informe um número de Pasta válido (ex.: 00202 ou 00202A) antes de emitir.'); return; }
+  const dupLocal = buscarDuplicidadePastaLocal(d.pasta, d.disciplina, registroEditando?.id);
+  if (dupLocal) {
+    atualizarAlertaPastaDuplicada();
+    mensagem(textoBloqueioPasta(dupLocal, d.pasta, d.disciplina));
+    $('relatorio').elements.pasta?.focus();
+    return;
+  }
   if (!d.data) { mensagem('Informe a Data da inspeção.'); return; }
   if (!registroEditando && d.disciplina === 'MECANICA') {
     if (!/^\d{4}$/.test(d.codigo_desenho)) { mensagem('Informe os 4 dígitos do desenho em Mecânica.'); return; }
@@ -1943,52 +2027,49 @@ $('emitir').onclick = () => {
   $('cancelarEmissao').textContent = 'Cancelar';
   $('confirmarEmitir').textContent = registroEditando ? 'Salvar alterações' : 'Confirmar emissão';
   $('confirmarEmitir').hidden = false;
+  $('confirmarEmitir').disabled = false;
   $('excelEmitido').hidden = $('pdfEmitido').hidden = true;
   $('confirmarEmissao').showModal();
 
-  if (isTubNova) {
-    (async () => {
-      try {
-        const [resUsados, resCfg] = await Promise.all([
-          sb.from('relatorios_torque')
-            .select('numero, escopo')
-            .eq('prefixo', '26-21-00-RTQ-QC-')
-            .eq('desenho', '0000')
-            .neq('status', 'EXCLUÍDO'),
-          sb.from('torque_config')
-            .select('ultimo_tubulacao')
-            .eq('id', 1)
-            .maybeSingle()
-        ]);
-        const spanNum = $('numeroPrevistoEmissao');
-        if (!spanNum || !$('confirmarEmissao').open) return;
-        if (resUsados?.error && resCfg?.error) {
-          spanNum.textContent = '26-21-00-RTQ-QC-0000-[Próximo livre na nuvem]';
-          return;
-        }
-        const rows = (!resUsados?.error && Array.isArray(resUsados?.data)) ? resUsados.data : [];
-        let maxTub = 0;
-        const ocupados = new Set();
-        for (const r of rows) {
-          const n = Number(r.numero);
-          if (!Number.isFinite(n)) continue;
-          ocupados.add(n);
-          if (r.escopo === 'TUB' && n > maxTub) maxTub = n;
-        }
-        const baseCfg = (!resCfg?.error && resCfg?.data?.ultimo_tubulacao != null)
-          ? Number(resCfg.data.ultimo_tubulacao)
-          : 604;
-        let proxSeq = Math.max(baseCfg, maxTub) + 1;
-        while (ocupados.has(proxSeq)) proxSeq++;
-        spanNum.textContent = `26-21-00-RTQ-QC-0000-${String(proxSeq).padStart(3, '0')}`;
-      } catch {
-        const spanNum = $('numeroPrevistoEmissao');
-        if (spanNum && $('confirmarEmissao').open) {
-          spanNum.textContent = '26-21-00-RTQ-QC-0000-[Próximo livre na nuvem]';
-        }
+  (async () => {
+    const dupNuvem = await buscarDuplicidadePastaNuvem(d.pasta, d.disciplina, registroEditando?.id);
+    if (dupNuvem && $('confirmarEmissao').open) {
+      $('confirmarEmitir').disabled = true;
+      $('statusEmissao').textContent = textoBloqueioPasta(dupNuvem, d.pasta, d.disciplina);
+      return;
+    }
+    if (!isTubNova) return;
+    try {
+      const resUsados = await sb.from('relatorios_torque')
+        .select('numero, escopo')
+        .eq('prefixo', '26-21-00-RTQ-QC-')
+        .eq('desenho', '0000')
+        .neq('status', 'EXCLUÍDO');
+      const spanNum = $('numeroPrevistoEmissao');
+      if (!spanNum || !$('confirmarEmissao').open) return;
+      if (resUsados?.error) {
+        spanNum.textContent = '26-21-00-RTQ-QC-0000-[Próximo livre na nuvem]';
+        return;
       }
-    })();
-  }
+      const rows = Array.isArray(resUsados?.data) ? resUsados.data : [];
+      let maxTub = 0;
+      const ocupados = new Set();
+      for (const r of rows) {
+        const n = Number(r.numero);
+        if (!Number.isFinite(n)) continue;
+        ocupados.add(n);
+        if (r.escopo === 'TUB' && n > maxTub) maxTub = n;
+      }
+      let proxSeq = Math.max(604, maxTub) + 1;
+      while (ocupados.has(proxSeq)) proxSeq++;
+      spanNum.textContent = `26-21-00-RTQ-QC-0000-${String(proxSeq).padStart(3, '0')}`;
+    } catch {
+      const spanNum = $('numeroPrevistoEmissao');
+      if (spanNum && $('confirmarEmissao').open) {
+        spanNum.textContent = '26-21-00-RTQ-QC-0000-[Próximo livre na nuvem]';
+      }
+    }
+  })();
 };
 
 $('fecharEmissao').onclick = () => { if(!emitindo) $('confirmarEmissao').close(); };
@@ -2007,6 +2088,13 @@ $('confirmarEmitir').onclick = async () => {
     const escopo = registroEditando?.escopo || (d.disciplina === 'MECANICA' ? ('MEC-' + (d.aba_mecanica || 'EST')) : 'TUB');
     const nomeAutor = usuarioAtual.user_metadata?.nome || usuarioAtual.email.split('@')[0];
     const autorEmissao = usuarioAtual.id;
+
+    const dupNuvem = await buscarDuplicidadePastaNuvem(d.pasta, d.disciplina, registroEditando?.id);
+    if (usuarioAtual?.id !== autorEmissao) return;
+    if (dupNuvem) {
+      atualizarAlertaPastaDuplicada();
+      throw Error(textoBloqueioPasta(dupNuvem, d.pasta, d.disciplina));
+    }
 
     if (registroEditando) {
       const alvo = registroEditando;
@@ -2423,6 +2511,7 @@ async function carregarEmitidos() {
   }));
 
   document.dispatchEvent(new CustomEvent('torque:todos-emitidos', { detail: emitidos }));
+  atualizarAlertaPastaDuplicada();
   renderEmitidos();
 }
 
@@ -2978,6 +3067,22 @@ verificarSessao();
     $('statusExcluir').textContent = 'Excluindo na nuvem…';
     const { error } = await sb.from('relatorios_torque').update({ status: 'EXCLUÍDO' }).eq('id', registroAlvo.id);
     if (error) { $('statusExcluir').textContent = mensagemNuvem(error); return; }
+    if (registroAlvo.escopo === 'TUB') {
+      try {
+        const { data: ativos } = await sb.from('relatorios_torque')
+          .select('numero')
+          .eq('escopo', 'TUB')
+          .eq('prefixo', '26-21-00-RTQ-QC-')
+          .eq('desenho', '0000')
+          .neq('status', 'EXCLUÍDO');
+        let maxAtivo = 604;
+        for (const r of (ativos || [])) {
+          const n = Number(r.numero);
+          if (Number.isFinite(n) && n > maxAtivo) maxAtivo = n;
+        }
+        await sb.from('torque_config').update({ ultimo_tubulacao: maxAtivo }).eq('id', 1);
+      } catch {}
+    }
     $('dialogoExcluir').close();
     document.dispatchEvent(new Event('torque:recarregar-controle'));
   };
