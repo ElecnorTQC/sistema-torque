@@ -1981,6 +1981,31 @@ $('excelEmitido').onclick = () => exportarRelatorio(registroParaBaixar, 'excel',
 $('pdfEmitido').onclick = () => exportarRelatorio(registroParaBaixar, 'pdf', $('statusEmissao'));
 $('confirmarEmissao').addEventListener('cancel', evento => { if (emitindo) evento.preventDefault(); });
 $('confirmarEmissao').addEventListener('close', () => { registroParaBaixar = null; });
+async function calcularProximaSequenciaTubulacao() {
+  const resUsados = await sb.from('relatorios_torque')
+    .select('numero, escopo')
+    .eq('prefixo', '26-21-00-RTQ-QC-')
+    .eq('desenho', '0000')
+    .neq('status', 'EXCLUÍDO');
+  if (resUsados?.error) return null;
+  const rows = Array.isArray(resUsados?.data) ? resUsados.data : [];
+  let maxTub = 0;
+  const ocupados = new Set();
+  for (const r of rows) {
+    const n = Number(r.numero);
+    if (!Number.isFinite(n)) continue;
+    ocupados.add(n);
+    if (r.escopo === 'TUB' && n > maxTub) maxTub = n;
+  }
+  const limite = Math.max(604, maxTub);
+  for (let seq = 605; seq <= limite; seq++) {
+    if (!ocupados.has(seq)) {
+      return { proximo: seq, reaproveitado: true, limite };
+    }
+  }
+  return { proximo: limite + 1, reaproveitado: false, limite };
+}
+
 $('emitir').onclick = () => {
   if (!usuarioAtual) {
     mensagem('Entre na sua conta (aba 👤 Conta) antes de emitir um relatório.');
@@ -2040,29 +2065,14 @@ $('emitir').onclick = () => {
     }
     if (!isTubNova) return;
     try {
-      const resUsados = await sb.from('relatorios_torque')
-        .select('numero, escopo')
-        .eq('prefixo', '26-21-00-RTQ-QC-')
-        .eq('desenho', '0000')
-        .neq('status', 'EXCLUÍDO');
+      const infoSeq = await calcularProximaSequenciaTubulacao();
       const spanNum = $('numeroPrevistoEmissao');
       if (!spanNum || !$('confirmarEmissao').open) return;
-      if (resUsados?.error) {
+      if (!infoSeq) {
         spanNum.textContent = '26-21-00-RTQ-QC-0000-[Próximo livre na nuvem]';
         return;
       }
-      const rows = Array.isArray(resUsados?.data) ? resUsados.data : [];
-      let maxTub = 0;
-      const ocupados = new Set();
-      for (const r of rows) {
-        const n = Number(r.numero);
-        if (!Number.isFinite(n)) continue;
-        ocupados.add(n);
-        if (r.escopo === 'TUB' && n > maxTub) maxTub = n;
-      }
-      let proxSeq = Math.max(604, maxTub) + 1;
-      while (ocupados.has(proxSeq)) proxSeq++;
-      spanNum.textContent = `26-21-00-RTQ-QC-0000-${String(proxSeq).padStart(3, '0')}`;
+      spanNum.textContent = `26-21-00-RTQ-QC-0000-${String(infoSeq.proximo).padStart(3, '0')}`;
     } catch {
       const spanNum = $('numeroPrevistoEmissao');
       if (spanNum && $('confirmarEmissao').open) {
@@ -2124,11 +2134,17 @@ $('confirmarEmitir').onclick = async () => {
       return;
     }
 
+    let seqTubLivre = null;
+    if (d.disciplina !== 'MECANICA') {
+      const infoSeq = await calcularProximaSequenciaTubulacao();
+      if (infoSeq?.reaproveitado) seqTubLivre = infoSeq.proximo;
+    }
+
     const { data: reg, error } = await sb.rpc('emitir_relatorio_torque', {
       p_escopo: escopo,
       p_prefixo: d.prefixo_eneva,
       p_desenho: d.codigo_desenho,
-      p_sequencia_manual: d.disciplina === 'MECANICA' ? Number(d.sequencia_manual) : null,
+      p_sequencia_manual: d.disciplina === 'MECANICA' ? Number(d.sequencia_manual) : seqTubLivre,
       p_pasta: d.pasta,
       p_data_inspecao: d.data.split('-').reverse().join('/'),
       p_observacao: (escopo !== 'TUB' ? `[${escopo}] ` : '') + (d.observacoes || ''),
