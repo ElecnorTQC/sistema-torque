@@ -1211,7 +1211,7 @@ const TorqueDados = (() => {
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keys=['identificacao','especificacao','diametro','comprimento','total','inspecionada','requerido','aplicado'];
 const insKeys=['tag','certificado','calibracao','validade','faixa'];
-const labels={data:'Data da inspeção',pasta:'Pasta nº',desenho:'Desenho de referência',cto:'CTO',sequencia:'Sequência CTO',unidade:'Unidade'};
+const labels={data:'Data da inspeção',pasta:'Pasta nº (opcional)',desenho:'Desenho de referência',cto:'CTO',sequencia:'Sequência CTO',unidade:'Unidade'};
 const RASCUNHOS_KEY = 'torque_rascunhos_locais_v1';
 
 let usuarioAtual = null;
@@ -1567,10 +1567,6 @@ function atualizarDicaNumeracaoMecanica(codigo) {
     return;
   }
   const pref = normalizarPrefixoEneva($('cabecalho').querySelector('[name="prefixo_eneva"]')?.value || documento.prefixo_eneva_mec || '26-21-00-RTQ-QC-');
-  if (pref === '26-21-00-RTQ-QC-' && cod === '0000') {
-    dica.textContent = 'O código 0000 é reservado para Tubulação. Informe os 4 dígitos do desenho de Mecânica (ex.: 6200, 6202).';
-    return;
-  }
   const usadosSet = new Set();
   for (const r of emitidos) {
     if (r.excluido || r.status === 'EXCLUÍDO') continue;
@@ -2145,8 +2141,13 @@ $('emitir').onclick = () => {
     return;
   }
   const d = coletar();
-  const mPasta = /^(\d+)([A-Z]*)$/i.exec(String(d.pasta || ''));
-  if (!d.pasta || !/^\d+[A-Z]*$/i.test(d.pasta) || !mPasta || Number(mPasta[1]) <= 0) { mensagem('Informe um número de Pasta válido (ex.: 00202 ou 00202A) antes de emitir.'); return; }
+  if (d.pasta) {
+    const mPasta = /^(\d+)([A-Z]*)$/i.exec(String(d.pasta));
+    if (!/^\d+[A-Z]*$/i.test(d.pasta) || !mPasta || Number(mPasta[1]) <= 0) {
+      mensagem('Número de Pasta inválido (use ex.: 00202 ou 00202A, ou deixe em branco se não houver pasta).');
+      return;
+    }
+  }
   const dupLocal = buscarDuplicidadePastaLocal(d.pasta, d.disciplina, registroEditando?.id);
   if (dupLocal) {
     atualizarAlertaPastaDuplicada();
@@ -2178,7 +2179,7 @@ $('emitir').onclick = () => {
   $('dadosEmissao').innerHTML = `
     <p><strong>Responsável (Login):</strong> ${esc(usuarioAtual.user_metadata?.nome || usuarioAtual.email)}</p>
     <p><strong>${registroEditando ? 'Nº ENEVA (mantido)' : 'Nº ENEVA previsto'}:</strong> <span id="numeroPrevistoEmissao">${esc(numeroPreview)}</span></p>
-    <p><strong>Pasta nº:</strong> ${esc(d.pasta)} · <strong>Data:</strong> ${esc(d.data.split('-').reverse().join('/'))}</p>
+    <p><strong>Pasta nº:</strong> ${esc(d.pasta || 'Sem pasta')} · <strong>Data:</strong> ${esc(d.data.split('-').reverse().join('/'))}</p>
     <table><thead><tr><th>Item / Linha / TAG</th><th>Torque req.</th><th>Torque apl.</th></tr></thead>
     <tbody>${d.itens.map(x=>`<tr><td>${esc(x.identificacao||'—')}</td><td>${esc(x.requerido||'—')}</td><td>${esc(x.aplicado||'—')}</td></tr>`).join('')}</tbody></table>
   `;
@@ -3243,7 +3244,7 @@ verificarSessao();
     }
     if (exc) {
       registroAlvo = registros[Number(exc.dataset.excluir)];
-      $('dadosExcluir').innerHTML = `<p><strong>${esc(registroAlvo.codigo)}</strong> · Pasta ${esc(registroAlvo.pasta)}</p>`;
+      $('dadosExcluir').innerHTML = `<p><strong>${esc(registroAlvo.codigo)}</strong> · ${registroAlvo.pasta ? 'Pasta ' + esc(registroAlvo.pasta) : 'Sem pasta'}</p>`;
       $('statusExcluir').textContent = '';
       $('dialogoExcluir').showModal();
     }
